@@ -1,0 +1,56 @@
+---
+title: "Security"
+description: "How CPaaS+ secures API access, and how to report a vulnerability."
+keywords: ["security", "vulnerability disclosure", "responsible disclosure", "security.txt", "API token"]
+---
+
+## Report a vulnerability
+
+If you find a security vulnerability in CPaaS+ or in this documentation, email [product@globeteleservices.com](mailto:product@globeteleservices.com) with the subject line **Security report**.
+
+Include:
+
+- A description of the issue and its possible impact.
+- The affected endpoint, page or hostname.
+- Steps to reproduce it, with any requests and responses. Remove real tokens and personal data first.
+- How we can contact you for follow-up questions.
+
+While you investigate:
+
+- Test only against your own tenant and your own data.
+- Do not access, change or delete other customers' data.
+- Do not run tests that degrade the service for other customers, such as load or denial-of-service tests.
+- Give us reasonable time to fix the issue before you disclose it publicly.
+
+<Note>
+  Use this address for security reports only. For integration questions, see [Support](/support).
+</Note>
+
+## How API access is secured
+
+### Bearer tokens
+
+Every request is authenticated with a bearer token in the `Authorization` header. You generate tokens in the **API** tab of the CPaaS+ portal. A token is shown once, when you create it, and you can revoke it from the same tab. See [Authentication](/authentication).
+
+### Tenant isolation
+
+Each customer account has its own tenant subdomain, such as `https://acme.mycpaasplus.com`. Send requests to your own tenant host.
+
+### IP restrictions
+
+Requests from a restricted IP address are rejected with `403 Forbidden`.
+
+### Payload encryption
+
+The portal offers optional payload encryption as an extra layer of security, using `AES-256-CBC` or `AES-128-CBC` with your own key of at least 16 characters and an optional initialization vector.
+
+### Hosting
+
+The CPaaS+ platform is hosted in Malaysia.
+
+## Protect your tokens
+
+- Store tokens in a secrets manager or environment variables, not in source code.
+- Never embed tokens in mobile apps, browser code or public repositories.
+- Use separate tokens for separate integrations, so you can revoke one without affecting the others.
+- Revoke a token immediately if it may have been exposed, then generate a replacement.
