@@ -1,0 +1,36 @@
+---
+title: "Support"
+description: "How to get help with the CPaaS+ API."
+keywords: ["support", "contact", "help", "developer support"]
+---
+
+## Contact developer support
+
+Email [cpaas.devsupport@globeteleservices.com](mailto:cpaas.devsupport@globeteleservices.com) with questions about integrating with the CPaaS+ API.
+
+To help us respond quickly, include:
+
+- Your tenant subdomain, for example `acme` for `https://acme.mycpaasplus.com`.
+- The endpoint and HTTP method you called.
+- The HTTP status code and the full response body.
+- The `message_id`, `ref_id` or `correlation_id` from the response, when there is one.
+- The approximate time of the request, with its time zone.
+
+<Warning>
+  Never send your API token by email. If you think a token has been exposed, revoke it in the **API** tab of the CPaaS+ portal and generate a new one.
+</Warning>
+
+## Report a security issue
+
+Do not report security vulnerabilities to developer support. Follow the process on the [Security](/security) page instead.
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Status codes and errors" icon="circle-alert" href="/errors">
+    Read status codes and error formats before contacting support.
+  </Card>
+  <Card title="Rate limits" icon="gauge" href="/rate-limits">
+    Understand throughput and how to handle `429` responses.
+  </Card>
+</CardGroup>

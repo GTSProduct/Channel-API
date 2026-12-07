@@ -1,0 +1,39 @@
+---
+title: "Rate limits"
+description: "Throughput on the CPaaS+ API and how to handle 429 responses."
+keywords: ["rate limit", "throttling", "429", "too many requests", "throughput"]
+---
+
+## Current limits
+
+CPaaS+ does not currently publish fixed per-token request limits for its API. If you plan high-volume traffic, such as large campaigns or bulk sends, contact [cpaas.devsupport@globeteleservices.com](mailto:cpaas.devsupport@globeteleservices.com) before you start, with your expected volume per channel.
+
+This page will list limits if fixed limits are introduced.
+
+## Channel and sender limits
+
+Messaging channels apply their own limits. On WhatsApp, each sender number has a messaging rate limit. When it is exceeded, the API returns:
+
+| Code | Meaning | Cause |
+| --- | --- | --- |
+| `429` | Too Many Requests | The sender number's messaging rate limit has been exceeded. |
+
+The response does not include a retry interval.
+
+## Handle 429 responses
+
+- Do not retry immediately. Wait, then retry with exponential backoff, for example after 1, 2, 4 and 8 seconds, with some random jitter.
+- Stop retrying after a fixed number of attempts and record the failure.
+- Spread large sends over time instead of sending them in a single burst.
+- For bulk SMS, use the bulk endpoint instead of many single-message requests. See the [SMS guide](/guides/sms).
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Status codes and errors" icon="circle-alert" href="/errors">
+    All status codes and error formats.
+  </Card>
+  <Card title="Support" icon="life-buoy" href="/support">
+    Contact developer support.
+  </Card>
+</CardGroup>
