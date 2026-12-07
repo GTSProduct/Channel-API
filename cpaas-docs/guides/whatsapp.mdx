@@ -28,7 +28,7 @@ All templates must be approved in Meta Business Manager before sending. The temp
 <Tabs>
   <Tab title="With media">
     ```bash
-    curl --location 'https://api.yourcpaas.com/api/whatsapp/msg' \
+    curl --location 'https://your-tenant.mycpaasplus.com/api/whatsapp/msg' \
       --header 'Content-Type: application/json' \
       --header 'Accept: application/json' \
       --header 'Authorization: Bearer YOUR_TOKEN' \
@@ -43,7 +43,7 @@ All templates must be approved in Meta Business Manager before sending. The temp
   </Tab>
   <Tab title="Without media">
     ```bash
-    curl --location 'https://api.yourcpaas.com/api/whatsapp/msg' \
+    curl --location 'https://your-tenant.mycpaasplus.com/api/whatsapp/msg' \
       --header 'Content-Type: application/json' \
       --header 'Accept: application/json' \
       --header 'Authorization: Bearer YOUR_TOKEN' \
@@ -99,7 +99,6 @@ curl --location 'https://testqa.gtsstaging.com/api/whatsapp/919691926438/order-s
     "order_reference_id": "ORDER_1772450067_OUJCQjQA",
     "status": "shipped",
     "status_notes": "Your order will be delivered soon"  }'
-
 ```
 
 ```json Success
@@ -134,7 +133,6 @@ curl --location 'https://testqa.gtsstaging.com/api/whatsapp/919691926438/payment
     "amount": 1.18,
     "speed": "normal"
 }'
-
 ```
 
 ```json Success

@@ -39,13 +39,13 @@ Every API call needs these components:
 
 | Component | Detail |
 | --- | --- |
-| Base URL | The host of your web portal account, for example `https://api.yourcpaas.com`. |
+| Base URL | `https://{tenant}.mycpaasplus.com`. Each CPaaS+ account has its own tenant subdomain, provided at onboarding. For example, a tenant named `acme` uses `https://acme.mycpaasplus.com`. |
 | Path | Defined per channel, for example `/api/sms/send-msg`. |
 | Method | `POST` for sends. `GET` for status checks, and `DELETE` for WhatsApp unblock. |
 | Headers | `Content-Type`, `Authorization`, and `Accept`. |
 | Body | JSON, or query parameters where an endpoint says so. |
 
-Example endpoint: `https://api.yourcpaas.com/api/sms/send-msg`
+Example endpoint: `https://your-tenant.mycpaasplus.com/api/sms/send-msg`
 
 | Header | Value |
 | --- | --- |

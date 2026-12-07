@@ -10,7 +10,7 @@ Flow Builder lets you design automated customer journeys in the CPaaS+ visual ed
 The Base URL for this API is the unique webhook URL of the specific flow. It is generated when you publish the flow: in the portal, go to **Flow Builder, then your flow, then Webhook URL**.
 
 ```text
-https://api.yourcpaas.com/flow-api/webhook/trigger/{flow_id}
+https://your-tenant.mycpaasplus.com/flow-api/webhook/trigger/{flow_id}
 ```
 
 <Warning>
@@ -28,7 +28,7 @@ https://api.yourcpaas.com/flow-api/webhook/trigger/{flow_id}
 Provide `phone` and/or `email`, depending on the channels in the flow.
 
 ```bash
-curl --location --request POST 'https://api.yourcpaas.com/flow-api/webhook/trigger/FLOW_ID' \
+curl --location --request POST 'https://your-tenant.mycpaasplus.com/flow-api/webhook/trigger/FLOW_ID' \
   --header 'Content-Type: application/json' \
   --header 'Authorization: Bearer YOUR_TOKEN' \
   --data '{
