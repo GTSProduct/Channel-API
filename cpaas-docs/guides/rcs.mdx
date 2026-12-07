@@ -30,7 +30,7 @@ RCS (Rich Communication Services) delivers rich, interactive messages with image
     Up to 11 buttons. Button types are `reply`, `url_action` and `dialer_action`.
 
     ```bash
-    curl --location 'https://api.yourcpaas.com/api/rcs/template/create' \
+    curl --location 'https://your-tenant.mycpaasplus.com/api/rcs/template/create' \
       --header 'Accept: application/json' \
       --header 'Content-Type: application/json' \
       --header 'Authorization: Bearer YOUR_TOKEN' \
@@ -51,7 +51,7 @@ RCS (Rich Communication Services) delivers rich, interactive messages with image
     Media with a title, description and up to 4 buttons. `orientation` is `HORIZONTAL` or `VERTICAL`. For vertical cards, `height` is `SHORT_HEIGHT`, `MEDIUM_HEIGHT` or `TALL_HEIGHT`.
 
     ```bash
-    curl --location 'https://api.yourcpaas.com/api/rcs/template/create' \
+    curl --location 'https://your-tenant.mycpaasplus.com/api/rcs/template/create' \
       --header 'Accept: application/json' \
       --header 'Content-Type: application/json' \
       --header 'Authorization: Bearer YOUR_TOKEN' \
@@ -77,7 +77,7 @@ RCS (Rich Communication Services) delivers rich, interactive messages with image
     2 to 10 cards, each with up to 4 buttons. `width` is `SMALL_WIDTH` or `MEDIUM_WIDTH`; `height` is `SHORT_HEIGHT` or `MEDIUM_HEIGHT`.
 
     ```bash
-    curl --location 'https://api.yourcpaas.com/api/rcs/template/create' \
+    curl --location 'https://your-tenant.mycpaasplus.com/api/rcs/template/create' \
       --header 'Accept: application/json' \
       --header 'Content-Type: application/json' \
       --header 'Authorization: Bearer YOUR_TOKEN' \
@@ -155,7 +155,7 @@ RCS (Rich Communication Services) delivers rich, interactive messages with image
 <Tabs>
   <Tab title="Vi: text">
     ```bash
-    curl --location 'https://api.yourcpaas.com/api/rcs/send' \
+    curl --location 'https://your-tenant.mycpaasplus.com/api/rcs/send' \
       --header 'Accept: application/json' \
       --header 'Content-Type: application/json' \
       --header 'Authorization: Bearer YOUR_TOKEN' \
@@ -176,7 +176,7 @@ RCS (Rich Communication Services) delivers rich, interactive messages with image
   </Tab>
   <Tab title="Vi: rich card">
     ```bash
-    curl --location 'https://api.yourcpaas.com/api/rcs/send' \
+    curl --location 'https://your-tenant.mycpaasplus.com/api/rcs/send' \
       --header 'Accept: application/json' \
       --header 'Content-Type: application/json' \
       --header 'Authorization: Bearer YOUR_TOKEN' \
@@ -202,7 +202,7 @@ RCS (Rich Communication Services) delivers rich, interactive messages with image
   </Tab>
   <Tab title="Jio: extended buttons">
     ```bash
-    curl --location 'https://api.yourcpaas.com/api/rcs/send' \
+    curl --location 'https://your-tenant.mycpaasplus.com/api/rcs/send' \
       --header 'Accept: application/json' \
       --header 'Content-Type: application/json' \
       --header 'Authorization: Bearer YOUR_TOKEN' \
@@ -224,7 +224,7 @@ RCS (Rich Communication Services) delivers rich, interactive messages with image
   </Tab>
   <Tab title="Jio: carousel">
     ```bash
-    curl --location 'https://api.yourcpaas.com/api/rcs/send' \
+    curl --location 'https://your-tenant.mycpaasplus.com/api/rcs/send' \
       --header 'Accept: application/json' \
       --header 'Content-Type: application/json' \
       --header 'Authorization: Bearer YOUR_TOKEN' \
@@ -286,7 +286,7 @@ RCS (Rich Communication Services) delivers rich, interactive messages with image
 ## Check status
 
 ```bash
-curl --location --request GET 'https://api.yourcpaas.com/api/rcs/status?id=MESSAGE_ID' \
+curl --location --request GET 'https://your-tenant.mycpaasplus.com/api/rcs/status?id=MESSAGE_ID' \
   --header 'Accept: application/json' \
   --header 'Authorization: Bearer YOUR_TOKEN'
 ```

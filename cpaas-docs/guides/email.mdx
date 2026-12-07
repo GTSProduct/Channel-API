@@ -30,7 +30,7 @@ Send transactional and promotional emails with dynamic variables, HTML content a
 | `attachments` | No | Array of `{ filename, type, content }`, with `type` as the MIME type and `content` Base64 encoded. |
 
 ```bash
-curl --location 'https://api.yourcpaas.com/api/email/template/send' \
+curl --location 'https://your-tenant.mycpaasplus.com/api/email/template/send' \
   --header 'Accept: application/json' \
   --header 'Content-Type: application/json' \
   --header 'Authorization: Bearer YOUR_TOKEN' \
@@ -79,7 +79,7 @@ curl --location 'https://api.yourcpaas.com/api/email/template/send' \
 Send a fully custom email with an HTML or plain-text `body`. The parameters are the same as the template send API, except `account` replaces `service_name` and `template_name`, and `body` is required.
 
 ```bash
-curl --location 'https://api.yourcpaas.com/api/email/send' \
+curl --location 'https://your-tenant.mycpaasplus.com/api/email/send' \
   --header 'Accept: application/json' \
   --header 'Content-Type: application/json' \
   --header 'Authorization: Bearer YOUR_TOKEN' \
@@ -112,7 +112,7 @@ The success response matches the template send API.
 Pass the message ID in the request body of this `GET` call.
 
 ```bash
-curl --location --request GET 'https://api.yourcpaas.com/api/email/status' \
+curl --location --request GET 'https://your-tenant.mycpaasplus.com/api/email/status' \
   --header 'Accept: application/json' \
   --header 'Content-Type: application/json' \
   --header 'Authorization: Bearer YOUR_TOKEN' \

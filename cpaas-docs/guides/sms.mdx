@@ -28,7 +28,7 @@ Run a campaign in the portal, then copy its Campaign ID from the **Campaigns** s
 | `params` | Yes | JSON array of the dynamic values defined in the template. |
 
 ```bash
-curl -X POST 'https://api.yourcpaas.com/api/sms/send-msg?campaign_id=XXXXX&phone=XXXXX&params=["XXX","XXX"]' \
+curl -X POST 'https://your-tenant.mycpaasplus.com/api/sms/send-msg?campaign_id=XXXXX&phone=XXXXX&params=["XXX","XXX"]' \
   -H "Accept: application/json" \
   -H "Authorization: Bearer YOUR_TOKEN"
 ```
@@ -53,7 +53,7 @@ curl -X POST 'https://api.yourcpaas.com/api/sms/send-msg?campaign_id=XXXXX&phone
 Get the Template ID (`alias`) from the portal under **SMS Channel, then Template tab**. Pass variables in the order the template defines them.
 
 ```bash
-curl --location 'https://api.yourcpaas.com/api/sms/template/send' \
+curl --location 'https://your-tenant.mycpaasplus.com/api/sms/template/send' \
   --header 'Accept: application/json' \
   --header 'Content-Type: application/json' \
   --header 'Authorization: Bearer YOUR_TOKEN' \
@@ -104,7 +104,7 @@ Send free text to up to 100 numbers.
 | `entity_id` | India | DLT-registered Entity ID. Mandatory in India. |
 
 ```bash
-curl --location 'https://api.yourcpaas.com/api/sms/send' \
+curl --location 'https://your-tenant.mycpaasplus.com/api/sms/send' \
   --header 'Accept: application/json' \
   --header 'Content-Type: application/json' \
   --header 'Authorization: Bearer YOUR_TOKEN' \
@@ -142,7 +142,7 @@ Send the same message to many numbers, or personalised messages to different num
 | `data[].to` | No | Number(s) for this entry. Overrides `root.to`. |
 
 ```bash
-curl --location 'https://api.yourcpaas.com/api/sms/json' \
+curl --location 'https://your-tenant.mycpaasplus.com/api/sms/json' \
   --header 'Accept: application/json' \
   --header 'Content-Type: application/json' \
   --header 'Authorization: Bearer YOUR_TOKEN' \
@@ -183,7 +183,7 @@ Fetch delivery reports (DLR). All filters are optional and can be combined.
 | `per_page` | Records per page. Maximum 100, or limit to 50, 25 or 10. |
 
 ```bash
-curl --location --globoff 'https://api.yourcpaas.com/api/sms/status?number=91XXXXXXXXXX&id=MESSAGE_ID&status=FAILED' \
+curl --location --globoff 'https://your-tenant.mycpaasplus.com/api/sms/status?number=91XXXXXXXXXX&id=MESSAGE_ID&status=FAILED' \
   --header 'Accept: application/json' \
   --header 'Authorization: Bearer YOUR_TOKEN'
 ```
