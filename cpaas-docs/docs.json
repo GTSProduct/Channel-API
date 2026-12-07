@@ -81,6 +81,10 @@
               "guides/sms-dlr-webhook",
               "guides/rcs-webhook"
             ]
+          },
+          {
+            "group": "Support and policies",
+            "pages": []
           }
         ]
       },
