@@ -95,7 +95,7 @@
               },
               {
                 "key": "Authorization",
-                "value": "Bearer 154|U2o3kT3Sl0It6aZxrPqDgZjXx1jr3SGzD5FXjVFM83fd0ba1"
+                "value": "Bearer API Token"
               }
             ],
             "body": {
@@ -1120,7 +1120,7 @@
                       },
                       {
                         "key": "Authorization",
-                        "value": "Bearer 75|sepDK5XGN7gVLkS0ln32dgQitlgcUmSJeJvqunYid60324f0"
+                        "value": "Bearer API Token"
                       }
                     ],
                     "body": {
@@ -1350,7 +1350,7 @@
                       },
                       {
                         "key": "Authorization",
-                        "value": "Bearer 75|sepDK5XGN7gVLkS0ln32dgQitlgcUmSJeJvqunYid60324f0"
+                        "value": "Bearer API Token"
                       }
                     ],
                     "body": {

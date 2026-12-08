@@ -64,7 +64,7 @@ paths:
           in: header
           schema:
             type: string
-          example: Bearer 154|U2o3kT3Sl0It6aZxrPqDgZjXx1jr3SGzD5FXjVFM83fd0ba1
+          example: Bearer API Token
       responses: {}
       tags:
         - SMS
