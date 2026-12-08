@@ -2,6 +2,11 @@ openapi: 3.1.0
 info:
   title: CPaaS+ Messaging API
   version: 1.0.0
+  termsOfService: https://globeteleservices.com/terms-and-services.php
+  contact:
+    name: Globe Teleservices CPaaS+ Developer Support
+    email: cpaas.devsupport@globeteleservices.com
+    url: https://globeteleservices.com
   description: 'Unified REST API for sending and managing customer communications
     across **SMS**, **WhatsApp**, **Email**, **RCS**
     and **Flow Builder**. It also includes the **WhatsApp Wrapper API**, a simplified
@@ -17,13 +22,13 @@ info:
     A `200` response means the request was **accepted**, not that the message was
     delivered. Use the status endpoints for delivery results.'
 servers:
-- url: '{baseUrl}'
-  description: Your CPaaS+ API host (provided at onboarding)
+- url: https://{tenant}.mycpaasplus.com
+  description: CPaaS+ production (hosted in Malaysia). Each customer account has its
+    own tenant subdomain, provided at onboarding.
   variables:
-    baseUrl:
-      default: https://api.yourcpaas.com
-      description: Host of your CPaaS+ web portal account, without a trailing 
-        slash.
+    tenant:
+      default: your-tenant
+      description: Your CPaaS+ tenant subdomain, for example `acme` for `https://acme.mycpaasplus.com`.
 security:
 - bearerAuth: []
 tags:
@@ -435,6 +440,12 @@ paths:
       summary: Send a WhatsApp message
       operationId: sendWhatsAppCloudMessage
       servers:
+      - url: https://{tenant}.mycpaasplus.com
+        description: CPaaS+ production. Use your own tenant subdomain.
+        variables:
+          tenant:
+            default: your-tenant
+            description: Your CPaaS+ tenant subdomain.
       - url: https://testqa.cpaas.globeteleservices.com
         description: Sandbox environment
       description: 'Sends a supported WhatsApp message using the specified Sender
@@ -2395,9 +2406,18 @@ paths:
                 - type: QUICK_REPLY
                   text: Reply button 4
       responses:
-        default:
-          description: Response status and body were not included in the 
-            supplied API details.
+        '200':
+          description: Request succeeded.
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '500':
+          $ref: '#/components/responses/ServerError'
     get:
       tags:
       - WhatsApp Messaging
@@ -2419,9 +2439,18 @@ paths:
         schema:
           type: string
       responses:
-        default:
-          description: Response status and body were not included in the 
-            supplied API details.
+        '200':
+          description: Request succeeded.
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '500':
+          $ref: '#/components/responses/ServerError'
   /api/whatsapp/{meta_hash}/message_templates:
     delete:
       tags:
@@ -2449,9 +2478,18 @@ paths:
         schema:
           type: string
       responses:
-        default:
-          description: Response status and body were not included in the 
-            supplied API details.
+        '200':
+          description: Request succeeded.
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '500':
+          $ref: '#/components/responses/ServerError'
   /api/whatsapp/{sender_hash}/flows:
     post:
       tags:
@@ -2480,9 +2518,18 @@ paths:
               languages: &id002
               - en
       responses:
-        default:
-          description: Response status and body were not included in the 
-            supplied API details.
+        '200':
+          description: Request succeeded.
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '500':
+          $ref: '#/components/responses/ServerError'
   /api/whatsapp/{sender_hash}/flows/{flow_id}/assets:
     post:
       tags:
@@ -2515,9 +2562,18 @@ paths:
               categories: *id001
               languages: *id002
       responses:
-        default:
-          description: Response status and body were not included in the 
-            supplied API details.
+        '200':
+          description: Request succeeded.
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '500':
+          $ref: '#/components/responses/ServerError'
   /api/whatsapp/{meta_hash}/flows/{flow_id}/publish:
     post:
       tags:
@@ -2547,9 +2603,18 @@ paths:
               additionalProperties: false
             example: {}
       responses:
-        default:
-          description: Response status and body were not included in the 
-            supplied API details.
+        '200':
+          description: Request succeeded.
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '500':
+          $ref: '#/components/responses/ServerError'
   /api/whatsapp/{meta_hash}/flows/{flow_id}/deprecate:
     post:
       tags:
@@ -2571,9 +2636,18 @@ paths:
         schema:
           type: string
       responses:
-        default:
-          description: Response status and body were not included in the 
-            supplied API details.
+        '200':
+          description: Request succeeded.
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '500':
+          $ref: '#/components/responses/ServerError'
   /api/whatsapp/{meta_hash}/flows/{flow_id}:
     delete:
       tags:
@@ -2595,9 +2669,18 @@ paths:
         schema:
           type: string
       responses:
-        default:
-          description: Response status and body were not included in the 
-            supplied API details.
+        '200':
+          description: Request succeeded.
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '500':
+          $ref: '#/components/responses/ServerError'
 webhooks:
   smsDlrWebhook:
     post:
@@ -5066,3 +5149,4 @@ components:
           items:
             type: string
           description: Languages supported by the flow.
+          
